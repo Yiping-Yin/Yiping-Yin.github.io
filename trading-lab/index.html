@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090b">
+  <meta name="color-scheme" content="dark">
+  <title>Trading Lab · Basket</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./desk.css">
+  <script defer src="./desk.js"></script>
+</head>
+<body>
+  <main class="terminal">
+    <header class="mast">
+      <div class="location">
+        <button class="menu-key" id="menu-key" aria-haspopup="dialog" aria-label="Switch desks" title="Switch desks"><span aria-hidden="true"></span></button>
+        <div class="desk-id"><span class="eyebrow">TRADING LAB</span><strong id="desk-name">Basket</strong></div>
+      </div>
+      <div class="round-clock"><small id="phase">Ready</small><time id="clock" aria-label="Time remaining">3:00</time></div>
+      <div class="round-control"><button class="start" id="start">Start practice</button><div id="pnl-wrap" hidden><small>P&amp;L</small><strong id="pnl">0.00</strong></div></div>
+    </header>
+    <nav class="instruments" id="instruments" aria-label="Instruments"></nav>
+    <section class="workspace" aria-label="Trading desk">
+      <div class="news-strip"><button id="bulletin" type="button" aria-label="Open news"><span class="news-tag">NEWS</span> <span id="headline"></span><i aria-hidden="true">›</i></button></div>
+      <div class="quote-strip">
+        <div class="quote"><span class="eyebrow">Last trade</span><strong id="last"></strong></div>
+        <div><span class="eyebrow">Bid</span><strong class="bid" id="best-bid"></strong></div>
+        <div><span class="eyebrow">Ask</span><strong class="ask" id="best-ask"></strong></div>
+        <div><span class="eyebrow">Spread</span><strong id="spread"></strong></div>
+      </div>
+      <section id="panel" class="panel" tabindex="-1" aria-label="Book"></section>
+      <div class="order-tools" id="order-tools">
+        <div class="lot-line"><span class="eyebrow">Size</span><div class="lot-picker" id="lots" role="group" aria-label="Order quantity"></div><button id="cancel-all" class="cancel-all">Cancel all</button></div>
+        <div class="cross"><button class="trade bid" id="join"><span>Buy limit</span><strong id="join-price">—</strong></button><button class="trade ask" id="lift"><span>Sell limit</span><strong id="lift-price">—</strong></button></div>
+      </div>
+    </section>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <nav id="panes" class="panes" aria-label="Desk panels"></nav>
+    <dialog id="menu" aria-labelledby="menu-title">
+      <div class="dialog-head"><h2 id="menu-title">Trading Lab</h2><button class="close" id="close" aria-label="Close menu">×</button></div>
+      <div class="eyebrow menu-caption">Practice desks</div>
+      <button class="desk-link" data-desk="basket"><span>Basket</span><small>ETF &amp; constituents</small></button>
+      <button class="desk-link" data-desk="macro"><span>Macro</span><small>Quarterly releases</small></button>
+      <p class="menu-note">Practice uses simulated prices. Rounds are saved in this browser.</p>
+    </dialog>
+  </main>
+</body>
+</html>
