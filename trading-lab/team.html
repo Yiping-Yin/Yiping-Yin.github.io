@@ -26,15 +26,15 @@
       <a class="member-resume" href="https://github.com/codespaces">All my workspaces <span aria-hidden="true">↗</span></a>
     </div>
     <p class="member-account">Use your invited GitHub account to create or resume your workspace.</p>
-    <section class="device-access" aria-labelledby="device-heading">
-      <h2 id="device-heading">Open the Lab on this device</h2>
-      <p>Run this in your Codespace terminal, then open the link it prints. On a second device, run it again for a fresh link.</p>
+    <details class="device-access">
+      <summary>Open manually or on another device</summary>
+      <p>If the Lab didn’t open, run this in your Codespace terminal. Open the link it prints on the device you want to use.</p>
       <div class="terminal-command">
         <code id="activation-command">node tools/codespace-gateway.mjs link</code>
         <button type="button" id="copy-command" hidden>Copy<span class="sr-only"> terminal command</span></button>
       </div>
       <span class="sr-only" id="copy-status" role="status"></span>
-    </section>
+    </details>
   </main>
   <script src="./team.js"></script>
 </body>
