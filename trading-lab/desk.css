@@ -606,6 +606,11 @@ dialog::backdrop {
   text-align: left;
 }
 
+a.desk-link {
+  color: inherit;
+  text-decoration: none;
+}
+
 .desk-link[aria-current=page] span {
   font-weight: 700;
 }

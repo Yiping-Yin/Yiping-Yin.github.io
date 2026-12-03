@@ -434,6 +434,7 @@ $('menu-key').addEventListener('click', () => {
   for (const btn of document.querySelectorAll('[data-desk]')) {
     if (btn.dataset.desk === desk) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
   }
+  $('lab-home').href = './?from=' + desk;
   $('menu').showModal();
 });
 $('close').addEventListener('click', () => $('menu').close());
@@ -461,6 +462,12 @@ $('cancel-all').addEventListener('click', () => cancel(null));
 $('bulletin').addEventListener('click', () => openPanel('News'));
 window.addEventListener('hashchange', () => {
   if (readRoute() !== desk) changeDesk();
+});
+window.addEventListener('pageshow', e => {
+  if (e.persisted) {
+    state = restore();
+    changeDesk();
+  }
 });
 window.addEventListener('storage', e => {
   if (e.key === STORE) {

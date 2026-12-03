@@ -3,47 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08090b">
-  <meta name="color-scheme" content="dark">
-  <title>Trading Lab · Basket</title>
+  <meta name="theme-color" content="#07080a">
+  <title>Trading Lab</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./desk.css">
-  <script defer src="./desk.js"></script>
+  <link rel="preload" href="./host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./home-motion.js" as="script">
+  <script src="./home-start.js"></script>
+  <link rel="stylesheet" href="./home.css">
 </head>
 <body>
-  <main class="terminal">
-    <header class="mast">
-      <div class="location">
-        <button class="menu-key" id="menu-key" aria-haspopup="dialog" aria-label="Switch desks" title="Switch desks"><span aria-hidden="true"></span></button>
-        <div class="desk-id"><span class="eyebrow">TRADING LAB</span><strong id="desk-name">Basket</strong></div>
+  <header class="home-header">
+    <button type="button" class="lab-markbtn home-corner" aria-label="Trading Lab menu" aria-expanded="false" aria-controls="home-menu">
+      <svg class="lab-mark" viewBox="1 1 14 14" aria-hidden="true" shape-rendering="crispEdges"><path fill="#c5c6c8" d="M1 1H10V2H9V3H3V9H2V10H1ZM15 15H6V14H7V13H13V7H14V6H15Z"/><path fill="#f4f6f8" d="M6 7H10V9H6Z"/></svg>
+      <span class="wordmark">Trading Lab</span>
+      <svg class="home-menu-sign" viewBox="0 0 8 5" aria-hidden="true"><path d="M1 1l3 3 3-3"/></svg>
+    </button>
+    <nav class="home-menu float" id="home-menu" aria-label="Practice desks" hidden>
+      <a class="resume" href="./desk.html#basket" hidden>Resume practice</a>
+      <a href="./desk.html#basket">Basket</a>
+      <a href="./desk.html#macro">Macro</a>
+    </nav>
+  </header>
+  <main class="preview">
+    <h1 class="sr-only">Trading Lab</h1>
+    <div class="frame">
+      <div class="home-entry">
+        <div class="home-search">
+          <div class="capsule">
+            <div class="query" role="search">
+              <label class="query-field">
+                <svg class="search-glyph" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4.25 4.25"/></svg>
+                <input id="home-query" type="text" role="combobox" aria-label="Search Trading Lab" aria-expanded="false" aria-controls="home-options" aria-autocomplete="list" placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="go">
+                <span class="query-prompt" aria-hidden="true">Ready to trade<span>?</span></span>
+              </label>
+            </div>
+            <nav class="shortcuts" aria-label="Open a workspace">
+              <a class="to-desk" href="./desk.html#basket" aria-label="Trading" title="Trading">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path transform="scale(1.333333)" stroke-width="1.5" d="M2 11h3l2-7 3 12 2-7h4"/></svg>
+              </a>
+              <a class="to-macro" href="./desk.html#macro" aria-label="Macro" title="Macro">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><ellipse cx="12" cy="12" rx="3.8" ry="8.4"/><path d="M4.2 9h15.6M4.2 15h15.6"/></svg>
+              </a>
+            </nav>
+          </div>
+          <div id="home-options" class="results float" role="listbox" aria-label="Search results" hidden></div>
+          <span class="sr-only" role="status" id="search-status"></span>
+        </div>
       </div>
-      <div class="round-clock"><small id="phase">Ready</small><time id="clock" aria-label="Time remaining">3:00</time></div>
-      <div class="round-control"><button class="start" id="start">Start practice</button><div id="pnl-wrap" hidden><small>P&amp;L</small><strong id="pnl">0.00</strong></div></div>
-    </header>
-    <nav class="instruments" id="instruments" aria-label="Instruments"></nav>
-    <section class="workspace" aria-label="Trading desk">
-      <div class="news-strip"><button id="bulletin" type="button" aria-label="Open news"><span class="news-tag">NEWS</span> <span id="headline"></span><i aria-hidden="true">›</i></button></div>
-      <div class="quote-strip">
-        <div class="quote"><span class="eyebrow">Last trade</span><strong id="last"></strong></div>
-        <div><span class="eyebrow">Bid</span><strong class="bid" id="best-bid"></strong></div>
-        <div><span class="eyebrow">Ask</span><strong class="ask" id="best-ask"></strong></div>
-        <div><span class="eyebrow">Spread</span><strong id="spread"></strong></div>
+      <div class="stage">
+        <a href="./desk.html#basket" class="screen preview-link" aria-label="Open trading desk">
+          <div class="glass" aria-hidden="true">
+            <div id="desk" class="wide-desk"></div>
+            <img class="phone-desk" width="390" height="844" alt="" src="./preview-basket-phone.webp">
+          </div>
+          <div class="band" aria-hidden="true"></div>
+        </a>
       </div>
-      <section id="panel" class="panel" tabindex="-1" aria-label="Book"></section>
-      <div class="order-tools" id="order-tools">
-        <div class="lot-line"><span class="eyebrow">Size</span><div class="lot-picker" id="lots" role="group" aria-label="Order quantity"></div><button id="cancel-all" class="cancel-all">Cancel all</button></div>
-        <div class="cross"><button class="trade bid" id="join"><span>Buy limit</span><strong id="join-price">—</strong></button><button class="trade ask" id="lift"><span>Sell limit</span><strong id="lift-price">—</strong></button></div>
-      </div>
-    </section>
-    <div id="notice" role="status" aria-live="polite"></div>
-    <nav id="panes" class="panes" aria-label="Desk panels"></nav>
-    <dialog id="menu" aria-labelledby="menu-title">
-      <div class="dialog-head"><h2 id="menu-title">Trading Lab</h2><button class="close" id="close" aria-label="Close menu">×</button></div>
-      <div class="eyebrow menu-caption">Practice desks</div>
-      <button class="desk-link" data-desk="basket"><span>Basket</span><small>ETF &amp; constituents</small></button>
-      <button class="desk-link" data-desk="macro"><span>Macro</span><small>Quarterly releases</small></button>
-      <p class="menu-note">Practice uses simulated prices. Rounds are saved in this browser.</p>
-    </dialog>
+    </div>
   </main>
+  <script src="./home-desk.js"></script>
+  <script src="./home.js"></script>
+  <script src="./home-motion.js"></script>
 </body>
 </html>
