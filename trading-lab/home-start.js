@@ -1,8 +1,11 @@
 (function () {
-  if (location.hash === '#macro' || location.hash === '#basket') {
+  function openPreviewBookmark() {
+    if (location.hash !== '#macro' && location.hash !== '#basket') return false;
     location.replace('./desk.html' + location.hash);
-    return;
+    return true;
   }
+  if (openPreviewBookmark()) return;
+  addEventListener('hashchange', openPreviewBookmark);
   var root = document.documentElement;
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     var settled = false, mo = null;
@@ -48,14 +51,16 @@
     var k = e.key, comp = e.isComposing || e.keyCode === 229, mod = e.metaKey || e.ctrlKey || e.altKey;
     var quiet = !comp && !mod && (k === 'Enter' || k === ' ' || k === 'Spacebar' || k === 'Escape');
     window.__openEnd(e);
-    if (quiet) swallow(e);
+    if (quiet && !e.target.closest?.('a[href]')) swallow(e);
   };
   var onComp = function (e) { if (playing()) window.__openEnd(e); };
   var onMove = function () { if (playing()) window.__openEnd(); };
   var held = false;
   var onPress = function (e) {
     if (!playing()) { held = false; return; }
-    window.__openEnd(e); held = true; swallow(e);
+    window.__openEnd(e);
+    if (e.target.closest?.('a[href]')) { held = false; return; }
+    held = true; swallow(e);
   };
   var tail = function (e) {
     if (!held) return;

@@ -2,7 +2,6 @@
 (() => {
   const frame = document.querySelector('.frame');
   const stage = document.querySelector('.stage');
-  const screen = document.querySelector('.screen');
   const board = document.querySelector('.wide-desk');
   const phoneBoard = document.querySelector('.phone-desk');
   const compact = matchMedia('(max-width:820px), (max-width:960px) and (max-height:500px) and (orientation:landscape)');
@@ -16,9 +15,16 @@
   const query = document.getElementById('home-query');
   const status = document.getElementById('search-status');
   const from = new URLSearchParams(location.search).get('from');
-  const desks = [
-    {key:'basket', name:'Basket', detail:'ETF & constituents', keywords:'trading desk order book xetf alfa brix'},
-    {key:'macro', name:'Macro', detail:'Quarterly releases', keywords:'trading desk news rate fx energy quarters'},
+  const memberEntry='./team.html';
+  const destinations = [
+    {name:'Team workspace', detail:'Private Lab', keywords:'full lab github member team trading workflow workspace', url:memberEntry},
+    {name:'Basket desk', detail:'Team workspace', keywords:'basket etf xetf alfa brix microstructure order book', url:memberEntry},
+    {name:'Macro desk', detail:'Team workspace', keywords:'macro news rates fx quarterly releases', url:memberEntry},
+    {name:'Coding', detail:'Team workspace', keywords:'python notebooks strategy algorithmic algorithms editor', url:memberEntry},
+    {name:'Training', detail:'Team workspace', keywords:'practice drills lessons cases games', url:memberEntry},
+    {name:'Research', detail:'Team workspace', keywords:'library pbook history replay data research rounds review', url:memberEntry},
+    {name:'Basket preview', detail:'Browser preview', keywords:'practice xetf etf basket', url:'./desk.html#basket'},
+    {name:'Macro preview', detail:'Browser preview', keywords:'practice macro news releases', url:'./desk.html#macro'},
   ];
   const href = key => './desk.html#' + key;
   let active = -1;
@@ -30,7 +36,7 @@
     try {
       const rounds = JSON.parse(localStorage.getItem('trading-lab.pages.mobile-preview.v1')) || {};
       const now = Date.now();
-      const running = desks.map(d=>d.key).filter(k=>{
+      const running = ['basket','macro'].filter(k=>{
         const r=rounds[k];
         return r?.phase==='live' && Number.isFinite(r.start) && r.start<=now && r.start+180000>now;
       });
@@ -52,18 +58,16 @@
   function updateEntry() {
     const activeDesk=liveDesk();
     selectedDesk=activeDesk || 'basket';
-    trading.href=screen.href=href(selectedDesk);
-    screen.setAttribute('aria-label', activeDesk ? 'Resume ' + activeDesk + ' practice' : 'Open Basket desk');
     resume.hidden=!activeDesk;
     if (activeDesk) resume.href=href(activeDesk);
     display(selectedDesk);
   }
-  for (const el of [trading,screen,resume]) el.addEventListener('click',updateEntry);
+  resume.addEventListener('click',updateEntry);
   window.addEventListener('pageshow',updateEntry);
   window.addEventListener('storage', updateEntry);
   document.addEventListener('visibilitychange',()=>{ if (!document.hidden) updateEntry(); });
   function hoverPreview(key, on) { display(on ? key : selectedDesk); }
-  for(const [el,key] of [[macro,'macro'],[trading,null]]) {
+  for(const [el,key] of [[macro,'macro'],[trading,'basket']]) {
     el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch') hoverPreview(key || selectedDesk,true);});
     el.addEventListener('pointerleave',()=>hoverPreview(key,false));
     el.addEventListener('focus',()=>hoverPreview(key || selectedDesk,true));
@@ -78,7 +82,8 @@
       frame.dataset.card='';
       for(const k of ['--surface-width','--distance','--tilt']) frame.style.removeProperty(k);
       const top=stage.getBoundingClientRect().top+scrollY;
-      const scale=Math.max(.1,Math.min(width/390,(innerHeight-top-14)/844,1.3));
+      const maxScale=innerWidth>innerHeight ? (innerHeight-top-14)/844 : 1;
+      const scale=Math.max(.1,Math.min(width/390,maxScale));
       frame.style.setProperty('--card-max',390*scale+'px');
       frame.style.setProperty('--surface-height',844*scale+2+'px');
       phoneBoard.style.transform='scale('+scale+')';
@@ -141,16 +146,17 @@
   function results() {
     const text=query.value.trim().toLowerCase();
     if (!text) { closeResults();return; }
-    const matches=desks.filter(d=>(d.name+' '+d.detail+' '+d.keywords).toLowerCase().includes(text));
+    const words=text.split(/\s+/);
+    const matches=destinations.filter(d=>words.every(word=>(d.name+' '+d.detail+' '+d.keywords).toLowerCase().includes(word)));
     options.replaceChildren(); closeMenu(); options.hidden=false;query.setAttribute('aria-expanded','true');
     for(const [i,desk] of matches.entries()) {
-      const a=document.createElement('a');a.href=href(desk.key);a.id='home-option-'+i;a.tabIndex=-1;a.setAttribute('role','option');
+      const a=document.createElement('a');a.href=desk.url;a.id='home-option-'+i;a.tabIndex=-1;a.setAttribute('role','option');
       a.textContent=desk.name;const detail=document.createElement('small');detail.textContent=desk.detail;a.append(detail);
       a.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault();});
       options.append(a);
     }
-    if(matches.length) { select(0); status.textContent=matches.length+' matching '+(matches.length===1?'desk':'desks'); }
-    else { active=-1;query.removeAttribute('aria-activedescendant');const p=document.createElement('div');p.className='empty-search';p.textContent='No matching desks';options.append(p);status.textContent=p.textContent; }
+    if(matches.length) { select(0); status.textContent=matches.length+' matching '+(matches.length===1?'result':'results'); }
+    else { active=-1;query.removeAttribute('aria-activedescendant');const p=document.createElement('div');p.className='empty-search';p.textContent='No matches';options.append(p);status.textContent=p.textContent; }
   }
   query.addEventListener('input',results);
   query.addEventListener('focus',()=>{if(query.value.trim())results();});

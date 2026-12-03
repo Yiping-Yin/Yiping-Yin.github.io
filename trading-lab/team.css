@@ -1,0 +1,39 @@
+.team-page {
+  min-height:100svh;
+  color:var(--ink);
+  background:radial-gradient(ellipse 72% 60% at 25% 5%,#171b20 0%,transparent 76%),var(--canvas);
+}
+.member-header {
+  display:flex; align-items:center; padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
+}
+.member-brand {
+  display:inline-flex; align-items:center; gap:9px; min-height:44px; color:var(--header-ink); text-decoration:none;
+  font-weight:560; font-size:20px; letter-spacing:-.035em;
+}
+.member-main {
+  width:min(calc(100% - 48px),640px); margin:clamp(70px,16svh,160px) auto 0;
+  padding-bottom:max(40px,env(safe-area-inset-bottom));
+}
+.member-main h1 { margin:0; font-size:clamp(40px,7vw,74px); font-weight:500; line-height:1.03; letter-spacing:-.057em; }
+.member-intro { max-width:32rem; margin:17px 0 0; color:var(--ink-2); font-size:clamp(17px,2.5vw,21px); line-height:1.48; }
+.member-actions { display:flex; align-items:center; flex-wrap:wrap; gap:4px 24px; margin-top:29px; }
+.member-actions .team-entry { min-height:46px; padding-inline:17px; font-size:15px; }
+.member-resume { display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#d4d9df; font-size:15px; text-decoration:none; }
+.member-resume:hover,.member-brand:hover { color:white; text-decoration:underline; text-underline-offset:4px; }
+.member-account { margin:8px 0 0; color:var(--ink-3); font-size:14px; }
+.device-access { max-width:32rem; margin-top:clamp(34px,7svh,70px); padding-top:22px; border-top:1px solid #363a3e; }
+.device-access h2 { margin:0; font-size:19px; line-height:1.2; font-weight:560; letter-spacing:-.02em; }
+.device-access p { margin:8px 0 14px; color:var(--ink-2); font-size:15px; line-height:1.5; }
+.terminal-command { display:flex; align-items:center; gap:8px; padding:2px 4px 2px 12px; border:1px solid #383c41; border-radius:6px; background:#131619; }
+.terminal-command code { flex:1; min-width:0; overflow-wrap:anywhere; color:#e0e5eb; font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; user-select:all; }
+.terminal-command button { min-height:44px; min-width:48px; padding:0 6px; color:var(--ink-2); background:none; border:0; border-radius:4px; font:500 13px/1 HG,system-ui,sans-serif; cursor:pointer; }
+.terminal-command button:hover { background:#25292e; color:white; }
+.member-brand:focus-visible,.member-resume:focus-visible,.terminal-command button:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+@media(max-width:500px) {
+  .member-main { width:auto; margin:clamp(40px,9svh,74px) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left)); }
+  .member-header { padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right)); }
+  .member-brand { font-size:17px; }
+  .member-actions { gap:0 14px; margin-top:22px; }
+  .member-account { margin-top:5px; }
+  .device-access { margin-top:30px; padding-top:19px; }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080a">
+  <meta name="color-scheme" content="dark">
+  <title>Team workspace · Trading Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="./host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./home.css">
+  <link rel="stylesheet" href="./team.css">
+</head>
+<body class="team-page">
+  <header class="member-header">
+    <a class="member-brand" href="./" aria-label="Trading Lab homepage">
+      <svg width="21" height="21" viewBox="1 1 14 14" aria-hidden="true" shape-rendering="crispEdges"><path fill="#c5c6c8" d="M1 1H10V2H9V3H3V9H2V10H1ZM15 15H6V14H7V13H13V7H14V6H15Z"/><path fill="#f4f6f8" d="M6 7H10V9H6Z"/></svg>
+      Trading Lab
+    </a>
+  </header>
+  <main class="member-main">
+    <h1>Team workspace</h1>
+    <p class="member-intro">Trade Basket and Macro, develop Python strategies, and review your sessions in your own Lab.</p>
+    <div class="member-actions">
+      <a class="team-entry" href="https://codespaces.new/Yiping-Yin/Trading-Lab/tree/team-workspaces?quickstart=1">Continue with GitHub <span aria-hidden="true">↗</span></a>
+      <a class="member-resume" href="https://github.com/codespaces">All my workspaces <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="member-account">Use your invited GitHub account to create or resume your workspace.</p>
+    <section class="device-access" aria-labelledby="device-heading">
+      <h2 id="device-heading">Open the Lab on this device</h2>
+      <p>Run this in your Codespace terminal, then open the link it prints. On a second device, run it again for a fresh link.</p>
+      <div class="terminal-command">
+        <code id="activation-command">node tools/codespace-gateway.mjs link</code>
+        <button type="button" id="copy-command" hidden>Copy<span class="sr-only"> terminal command</span></button>
+      </div>
+      <span class="sr-only" id="copy-status" role="status"></span>
+    </section>
+  </main>
+  <script src="./team.js"></script>
+</body>
+</html>
