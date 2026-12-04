@@ -20,15 +20,16 @@
   </header>
   <main class="member-main">
     <h1>Team workspace</h1>
-    <p class="member-intro">Trade Basket and Macro, develop Python strategies, and review your sessions in your own Lab.</p>
-    <div class="member-actions">
-      <a class="team-entry" href="https://codespaces.new/Yiping-Yin/Trading-Lab/tree/team-workspaces?quickstart=1">Continue with GitHub <span aria-hidden="true">↗</span></a>
-      <a class="member-resume" href="https://github.com/codespaces">All my workspaces <span aria-hidden="true">↗</span></a>
-    </div>
-    <p class="member-account">Use your invited GitHub account to create or resume your workspace.</p>
+    <p class="member-intro">Sign in with your team GitHub account to open your trading history, Python strategies and notebooks.</p>
+    <form class="member-actions" method="post" action="https://trading-lab-login.yiping-yin0521.workers.dev/open">
+      <button class="team-entry" type="submit" aria-describedby="workspace-allowance">Open my Lab <span aria-hidden="true">↗</span></button>
+    </form>
+    <p class="member-account" id="workspace-allowance">This creates or resumes your private workspace using your personal GitHub Codespaces allowance.</p>
     <details class="device-access">
-      <summary>Open manually or on another device</summary>
-      <p>If the Lab didn’t open, run this in your Codespace terminal. Open the link it prints on the device you want to use.</p>
+      <summary>Trouble opening your Lab?</summary>
+      <p><a class="member-resume" href="https://codespaces.new/Yiping-Yin/Trading-Lab/tree/team-workspaces?quickstart=1">Open Trading Lab in Codespaces <span aria-hidden="true">↗</span></a><br>
+        <a class="member-resume" href="https://github.com/codespaces">Find an existing Codespace <span aria-hidden="true">↗</span></a></p>
+      <p>To recover an earlier workspace, resume the Codespace where you saved your work. If the Lab tab doesn’t open, run this in its terminal and open the link it prints.</p>
       <div class="terminal-command">
         <code id="activation-command">node tools/codespace-gateway.mjs link</code>
         <button type="button" id="copy-command" hidden>Copy<span class="sr-only"> terminal command</span></button>
